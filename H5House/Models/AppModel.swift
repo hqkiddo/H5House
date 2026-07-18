@@ -22,8 +22,13 @@ final class AppModel {
 
     var screen: AppScreen = .menu
     var lastRunScore: Int = 0
+    var lastRunWon: Bool = false
     var isPaused: Bool = false
     var showResults: Bool = false
+    /// Bumped on every `startGame()` call so SwiftUI recreates the play
+    /// view's `@State` (fresh `GameScene`/`GameSceneBridge`) even when
+    /// retrying from `.playing` back into `.playing`.
+    var roundID: Int = 0
 
     var highScore: Int {
         didSet { defaults.set(highScore, forKey: DefaultsKey.highScore) }
@@ -47,6 +52,7 @@ final class AppModel {
     func startGame() {
         isPaused = false
         showResults = false
+        roundID += 1
         screen = .playing
     }
 
@@ -56,8 +62,9 @@ final class AppModel {
         screen = .menu
     }
 
-    func recordScore(_ score: Int) {
+    func recordScore(_ score: Int, won: Bool = false) {
         lastRunScore = score
+        lastRunWon = won
         if score > highScore {
             highScore = score
         }

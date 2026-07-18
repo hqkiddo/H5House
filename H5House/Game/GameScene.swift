@@ -96,6 +96,7 @@ final class GameScene: SKScene {
 
         let dt = currentTime - last
         bridge.timeRemaining = max(0, bridge.timeRemaining - dt)
+        recomputeLiveScore()
         if bridge.timeRemaining <= 0 {
             finish()
         }

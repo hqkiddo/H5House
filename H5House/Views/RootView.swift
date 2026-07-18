@@ -14,6 +14,7 @@ struct RootView: View {
                 SettingsView(appModel: appModel)
             case .playing:
                 PlayContainerView(appModel: appModel)
+                    .id(appModel.roundID)
             }
         }
     }

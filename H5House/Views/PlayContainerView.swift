@@ -13,9 +13,8 @@ struct PlayContainerView: View {
         let bridge = GameSceneBridge()
         let scene = GameScene(bridge: bridge)
         bridge.onFinished = { won, score in
-            appModel.recordScore(score)
+            appModel.recordScore(score, won: won)
             appModel.showResults = true
-            _ = won
         }
         _bridge = State(initialValue: bridge)
         _scene = State(initialValue: scene)
@@ -125,7 +124,7 @@ struct PlayContainerView: View {
         ZStack {
             Color.black.opacity(0.6).ignoresSafeArea()
             VStack(spacing: 16) {
-                Text("Time's Up!")
+                Text(appModel.lastRunWon ? "House Complete!" : "Time's Up!")
                     .font(.largeTitle.bold())
                     .foregroundStyle(.white)
                 Text("Score: \(appModel.lastRunScore)")

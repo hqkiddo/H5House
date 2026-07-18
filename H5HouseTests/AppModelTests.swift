@@ -27,4 +27,21 @@ final class AppModelTests: XCTestCase {
         XCTAssertFalse(model.isPaused)
         XCTAssertFalse(model.showResults)
     }
+
+    func testStartGameBumpsRoundIDEachTime() {
+        let model = AppModel()
+        let initial = model.roundID
+        model.startGame()
+        XCTAssertEqual(model.roundID, initial + 1)
+        model.startGame()
+        XCTAssertEqual(model.roundID, initial + 2)
+    }
+
+    func testRecordScoreTracksWonFlag() {
+        let model = AppModel()
+        model.recordScore(80, won: false)
+        XCTAssertFalse(model.lastRunWon)
+        model.recordScore(150, won: true)
+        XCTAssertTrue(model.lastRunWon)
+    }
 }
