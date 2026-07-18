@@ -8,7 +8,16 @@ A native iOS/iPadOS arcade game built with SwiftUI + SpriteKit — developed ent
 
 An isometric, blocky creative builder with a timed **blueprint race**: match a ghost blueprint by placing and removing blocks on a small isometric plot before the clock runs out. Original art and mechanics only — no Mojang assets, names, or trademarks.
 
-This bootstrap milestone scaffolds the headless build tooling and a minimal SwiftUI shell. Gameplay (isometric grid, blocks, blueprint matching, timer, scoring) lands in later milestones.
+## How to play
+
+1. From the menu, tap **Play** to start a 90-second round.
+2. Pick a block (dirt, wood, stone, or glass) from the palette at the bottom.
+3. Tap a highlighted cell to place the block, or toggle the hammer icon into **dig mode** and tap a placed block to remove it.
+4. Match every ghost-outlined cell in the blueprint before the timer runs out — matching cells, avoiding wrong placements, and finishing with time to spare all raise your score.
+5. Drag anywhere on the plot to pan the camera; tap the pause icon to freeze the clock, and the star/clock badges up top always show your live score and remaining time.
+6. Finish by completing the blueprint (a win) or letting the clock hit zero (time's up) — either way you'll see your score and high score, with options to retry or head back to the menu.
+
+Toggle sound/haptics from **Settings**; haptic feedback (light taps on block place/remove, a success/warning pulse on finish) only fires when haptics are enabled.
 
 ## Prerequisites
 

@@ -327,6 +327,11 @@ final class GameScene: SKScene {
         UIImpactFeedbackGenerator(style: .light).impactOccurred()
     }
 
+    private func triggerFinishHaptic(won: Bool) {
+        guard hapticsEnabled else { return }
+        UINotificationFeedbackGenerator().notificationOccurred(won ? .success : .warning)
+    }
+
     // MARK: - Scoring / finish
 
     private func computeResult() -> (score: Int, won: Bool) {
@@ -360,6 +365,7 @@ final class GameScene: SKScene {
         isFinished = true
         let result = computeResult()
         bridge.score = result.score
+        triggerFinishHaptic(won: result.won)
         bridge.onFinished?(result.won, result.score)
     }
 }

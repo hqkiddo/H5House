@@ -33,11 +33,20 @@ struct PlayContainerView: View {
             .padding()
 
             if appModel.isPaused {
-                pauseOverlay
+                PauseOverlay(
+                    onResume: { appModel.isPaused = false },
+                    onQuit: appModel.quitToMenu
+                )
             }
 
             if appModel.showResults {
-                resultsOverlay
+                ResultsOverlay(
+                    won: appModel.lastRunWon,
+                    score: appModel.lastRunScore,
+                    highScore: appModel.highScore,
+                    onRetry: appModel.startGame,
+                    onQuit: appModel.quitToMenu
+                )
             }
         }
         .onAppear {
@@ -68,6 +77,7 @@ struct PlayContainerView: View {
                     .padding(10)
                     .background(bridge.isDigMode ? Color.red.opacity(0.55) : Color.black.opacity(0.3), in: Circle())
             }
+            .accessibilityLabel(bridge.isDigMode ? "Dig mode: remove blocks" : "Build mode: place blocks")
 
             Button {
                 appModel.isPaused.toggle()
@@ -78,6 +88,7 @@ struct PlayContainerView: View {
                     .padding(10)
                     .background(Color.black.opacity(0.3), in: Circle())
             }
+            .accessibilityLabel(appModel.isPaused ? "Resume" : "Pause")
         }
     }
 
@@ -101,42 +112,11 @@ struct PlayContainerView: View {
                                 .stroke(.white, lineWidth: bridge.selectedBlock == type && !bridge.isDigMode ? 3 : 0)
                         )
                 }
+                .accessibilityLabel("\(type.rawValue.capitalized) block")
             }
         }
         .padding(10)
         .background(Color.black.opacity(0.25), in: RoundedRectangle(cornerRadius: 16))
-    }
-
-    private var pauseOverlay: some View {
-        ZStack {
-            Color.black.opacity(0.5).ignoresSafeArea()
-            VStack(spacing: 16) {
-                Text("Paused")
-                    .font(.largeTitle.bold())
-                    .foregroundStyle(.white)
-                OverlayButton(title: "Resume") { appModel.isPaused = false }
-                OverlayButton(title: "Quit to Menu") { appModel.quitToMenu() }
-            }
-        }
-    }
-
-    private var resultsOverlay: some View {
-        ZStack {
-            Color.black.opacity(0.6).ignoresSafeArea()
-            VStack(spacing: 16) {
-                Text(appModel.lastRunWon ? "House Complete!" : "Time's Up!")
-                    .font(.largeTitle.bold())
-                    .foregroundStyle(.white)
-                Text("Score: \(appModel.lastRunScore)")
-                    .font(.title2.bold())
-                    .foregroundStyle(.white)
-                Text("High Score: \(appModel.highScore)")
-                    .font(.headline)
-                    .foregroundStyle(.white.opacity(0.85))
-                OverlayButton(title: "Play Again") { appModel.startGame() }
-                OverlayButton(title: "Quit to Menu") { appModel.quitToMenu() }
-            }
-        }
     }
 }
 
@@ -153,22 +133,6 @@ private struct HUDBadge: View {
         .padding(.horizontal, 12)
         .padding(.vertical, 8)
         .background(Color.black.opacity(0.3), in: Capsule())
-    }
-}
-
-private struct OverlayButton: View {
-    let title: String
-    let action: () -> Void
-
-    var body: some View {
-        Button(action: action) {
-            Text(title)
-                .font(.title3.bold())
-                .foregroundStyle(.white)
-                .frame(maxWidth: 220)
-                .padding(.vertical, 14)
-                .background(Color.black.opacity(0.25), in: RoundedRectangle(cornerRadius: 12))
-        }
     }
 }
 
