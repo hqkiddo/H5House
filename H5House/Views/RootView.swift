@@ -1,17 +1,24 @@
 import SwiftUI
 
 struct RootView: View {
+    let appModel: AppModel
+
     var body: some View {
-        ZStack {
-            Color(red: 0.078, green: 0.722, blue: 0.922)
-                .ignoresSafeArea()
-            Text("H5House")
-                .font(.largeTitle.bold())
-                .foregroundStyle(.white)
+        Group {
+            switch appModel.screen {
+            case .menu:
+                MainMenuView(appModel: appModel)
+            case .howToPlay:
+                HowToPlayView(appModel: appModel)
+            case .settings:
+                SettingsView(appModel: appModel)
+            case .playing:
+                PlayContainerView(appModel: appModel)
+            }
         }
     }
 }
 
 #Preview {
-    RootView()
+    RootView(appModel: AppModel())
 }

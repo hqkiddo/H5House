@@ -4,9 +4,12 @@ import SwiftUI
 struct H5HouseApp: App {
     static let displayName = "H5House"
 
+    @State private var appModel = AppModel()
+
     var body: some Scene {
         WindowGroup {
-            RootView()
+            RootView(appModel: appModel)
+                .environment(appModel)
         }
     }
 }
