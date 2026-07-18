@@ -44,4 +44,17 @@ final class AppModelTests: XCTestCase {
         model.recordScore(150, won: true)
         XCTAssertTrue(model.lastRunWon)
     }
+
+    func testRecordScoreSetsNewHighScoreFlagBeforeUpdatingHighScore() {
+        let model = AppModel()
+        model.recordScore(100, won: true)
+        XCTAssertTrue(model.lastRunIsNewHighScore)
+
+        model.recordScore(100, won: true)
+        XCTAssertFalse(model.lastRunIsNewHighScore)
+
+        model.recordScore(150, won: true)
+        XCTAssertTrue(model.lastRunIsNewHighScore)
+        XCTAssertEqual(model.highScore, 150)
+    }
 }

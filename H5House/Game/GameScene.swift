@@ -335,16 +335,11 @@ final class GameScene: SKScene {
     // MARK: - Scoring / finish
 
     private func computeResult() -> (score: Int, won: Bool) {
-        var correct = 0
-        for (coord, type) in blueprint.required where grid.block(at: coord) == type {
-            correct += 1
-        }
-        let wrong = blueprint.required.count - correct
-        let extras = grid.extraBlockCount(against: blueprint)
+        let stats = ScoreCalculator.placementStats(grid: grid, blueprint: blueprint)
         let score = ScoreCalculator.score(
-            correctCells: correct,
-            wrongCells: wrong,
-            extras: extras,
+            correctCells: stats.correct,
+            wrongCells: stats.wrong,
+            extras: stats.extras,
             timeRemaining: bridge.timeRemaining
         )
         return (score, grid.matches(blueprint))

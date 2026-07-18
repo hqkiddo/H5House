@@ -56,7 +56,7 @@ H5HouseApp
 - **`GameScene` (SpriteKit):** isometric grid render, input, timer tick, score, blueprint matching  
 - **Persistence:** `UserDefaults` for high score + settings  
 - **Bundle ID:** `com.h5world.H5House` (`BUNDLE_PREFIX = com.h5world`)  
-- **Team (local only):** `DEVELOPMENT_TEAM = 4WU84842PH` in gitignored `Config/Local.xcconfig`
+- **Team (local only):** `DEVELOPMENT_TEAM = YOURTEAMID` in gitignored `Config/Local.xcconfig`
 
 ## Gameplay (vertical slice)
 

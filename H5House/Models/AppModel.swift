@@ -23,6 +23,7 @@ final class AppModel {
     var screen: AppScreen = .menu
     var lastRunScore: Int = 0
     var lastRunWon: Bool = false
+    var lastRunIsNewHighScore: Bool = false
     var isPaused: Bool = false
     var showResults: Bool = false
     /// Bumped on every `startGame()` call so SwiftUI recreates the play
@@ -65,6 +66,7 @@ final class AppModel {
     func recordScore(_ score: Int, won: Bool = false) {
         lastRunScore = score
         lastRunWon = won
+        lastRunIsNewHighScore = won && score > 0 && score > highScore
         if score > highScore {
             highScore = score
         }

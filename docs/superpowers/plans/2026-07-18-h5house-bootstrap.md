@@ -17,11 +17,11 @@
 - Category: `public.app-category.games`
 - Swift 6.0, iOS 18.0+, `TARGETED_DEVICE_FAMILY = 1,2`
 - XcodeGen `project.yml` is source of truth — commit yml, not `.xcodeproj`
-- `Config/Local.xcconfig` gitignored; example uses placeholders; local pre-fill `DEVELOPMENT_TEAM = 4WU84842PH`
+- `Config/Local.xcconfig` gitignored; example uses placeholders; local pre-fill `DEVELOPMENT_TEAM = YOURTEAMID`
 - Scripts: `build.sh` (unsigned simulator), `run-simulator.sh` (iPad Pro 13-inch M5), `deploy-ios.sh <UDID>` via `-destination "id=$UDID"` + `devicectl` (never `generic/platform=iOS` archive for first install)
 - No networking, Game Center, IAP, ads, Mojang IP/assets
 - Original blocky isometric look; story line: “The blueprint of H5 House is fading. Rebuild it before time runs out.”
-- Device for deploy: HenrikPad UDID `90399430-2287-5009-999A-220FD1223C84`
+- Device for deploy: `<DEVICE-UDID>` (see `xcrun devicectl list devices`)
 - Work on feature branch / worktree — do not force-push
 
 ## File structure
@@ -130,7 +130,7 @@ DEVELOPMENT_TEAM = YOURTEAMID
 
 ```
 BUNDLE_PREFIX = com.h5world
-DEVELOPMENT_TEAM = 4WU84842PH
+DEVELOPMENT_TEAM = YOURTEAMID
 ```
 
 Scripts: copy H5World scripts renaming H5World→H5House and bundle `com.h5world.H5House`. `deploy-ios.sh` must build with `-destination "id=$DEVICE_UDID" -allowProvisioningUpdates` then `xcrun devicectl device install app`.
@@ -378,7 +378,7 @@ Confirm menu → play → place blocks → pause works.
 - [ ] **Step 3: Deploy to HenrikPad**
 
 ```bash
-./scripts/deploy-ios.sh 90399430-2287-5009-999A-220FD1223C84
+./scripts/deploy-ios.sh <DEVICE-UDID>
 ```
 
 If trust prompt needed, note it for the user.

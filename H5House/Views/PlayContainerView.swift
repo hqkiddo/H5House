@@ -44,6 +44,7 @@ struct PlayContainerView: View {
                     won: appModel.lastRunWon,
                     score: appModel.lastRunScore,
                     highScore: appModel.highScore,
+                    isNewHighScore: appModel.lastRunIsNewHighScore,
                     onRetry: appModel.startGame,
                     onQuit: appModel.quitToMenu
                 )

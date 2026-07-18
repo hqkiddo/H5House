@@ -6,10 +6,9 @@ struct ResultsOverlay: View {
     let won: Bool
     let score: Int
     let highScore: Int
+    let isNewHighScore: Bool
     let onRetry: () -> Void
     let onQuit: () -> Void
-
-    private var isNewHighScore: Bool { won && score > 0 && score >= highScore }
 
     var body: some View {
         ZStack {
@@ -49,5 +48,5 @@ struct ResultsOverlay: View {
 }
 
 #Preview {
-    ResultsOverlay(won: true, score: 420, highScore: 420, onRetry: {}, onQuit: {})
+    ResultsOverlay(won: true, score: 420, highScore: 420, isNewHighScore: true, onRetry: {}, onQuit: {})
 }
